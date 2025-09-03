@@ -1,0 +1,24 @@
+# aiida_sqs/pyproject.toml
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "aiida-sqs"
+version = "0.1.0"
+description = "AiiDA plugin for generating SQS structures"
+dependencies = [
+    "aiida-core>=2.0,<3",
+    "pymatgen",
+    "icet",
+    "ase"
+]
+
+[project.entry-points."aiida.calculations"]
+"sqs" = "aiida_sqs.calculations:SqsCalculation"
+
+[project.entry-points."aiida.parsers"]
+"sqs" = "aiida_sqs.parsers:SqsParser"
+
+[tool.flit.module]
+name = "aiida_sqs"
